@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz de Negociação — Mundo Empreendedor</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B1423">
+<meta name="description" content="Matriz de Negociação do Mundo Empreendedor: defina o preço-piso que protege o lucro, planeje concessões com contrapartida e mapeie as objeções antes de sentar à mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--amber:#E8A33D;--red:#E87878}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh;overflow-x:hidden;
+ background-image:radial-gradient(900px 480px at 85% -120px,rgba(23,75,222,.32),transparent 65%),radial-gradient(700px 420px at -180px 38%,rgba(23,75,222,.14),transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:36px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word}
+h1 em,h2 em,h3 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:18px 0 8px;max-width:740px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue-light);outline-offset:2px}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.danger{background:transparent;border:1px solid rgba(232,120,120,.5);color:#F0A3A3}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:24px}
+.card h2{font-family:'Montserrat',sans-serif;font-size:23px;font-weight:800;line-height:1.25}
+.step{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:800;margin-bottom:8px}
+.intro{color:var(--muted);line-height:1.65;margin-top:8px;font-size:14.5px;max-width:820px}
+.intro b{color:var(--grey)}
+.saved-list{display:grid;gap:12px;margin-top:18px}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:16px 18px;flex-wrap:wrap}
+.saved b{font-size:16px;overflow-wrap:anywhere}
+.saved .sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.55}
+.saved .ops{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--muted);line-height:1.6;margin-top:14px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:820px){.como{grid-template-columns:1fr}}
+.como .mini{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:18px;padding:22px}
+.como .num{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:800;color:rgba(127,166,255,.55);line-height:1}
+.como h3{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;margin:10px 0 6px}
+.como p{color:var(--muted);font-size:14px;line-height:1.6}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45}
+input,textarea,select{width:100%;min-width:0;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:12px 14px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+textarea{min-height:76px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+select option{color:#0B1423;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-light)}
+input::placeholder,textarea::placeholder{color:#6E7C93}
+.saved-note{color:var(--muted);font-size:12.5px;margin-top:12px;min-height:17px}
+.hidden{display:none!important}
+footer{margin-top:52px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.06em}
+/* resumo fixo */
+.summary{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(217,222,229,.18);border:1px solid rgba(217,222,229,.22);border-radius:16px;overflow:hidden;margin-top:26px;backdrop-filter:blur(10px)}
+.summary .stat{background:rgba(11,20,35,.92);padding:14px 16px;min-width:0}
+.summary .stat small{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;line-height:1.4}
+.summary .stat b{display:block;font-family:'Montserrat',sans-serif;font-size:clamp(16px,2.6vw,22px);font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary .stat.piso b{color:var(--blue-light)}
+.summary .stat.alerta b{color:var(--amber)}
+@media(max-width:700px){.summary{grid-template-columns:1fr 1fr}}
+/* formulários */
+.grid-contexto{display:grid;grid-template-columns:1.3fr 1.3fr .75fr;gap:16px;margin-top:20px}
+.grid-preco{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media(max-width:820px){.grid-contexto{grid-template-columns:1fr}.grid-preco{grid-template-columns:1fr}}
+.money{position:relative}
+.money .prefix{position:absolute;left:14px;bottom:13px;color:var(--muted);font-weight:700;font-size:14px;pointer-events:none}
+.money input{padding-left:44px}
+.money .suffix{position:absolute;right:14px;bottom:13px;color:var(--muted);font-weight:700;font-size:14px;pointer-events:none}
+.money.pct input{padding-left:14px;padding-right:40px}
+.help{color:#6E7C93;font-size:12.5px;line-height:1.55;margin-top:7px}
+/* painel do piso */
+.piso-panel{margin-top:22px;background:linear-gradient(150deg,rgba(23,75,222,.26),rgba(23,75,222,.07));border:1.5px solid rgba(127,166,255,.5);border-radius:18px;padding:22px}
+.piso-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.piso-top small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);font-weight:800}
+.piso-valor{font-family:'Montserrat',sans-serif;font-size:clamp(30px,5.4vw,46px);font-weight:800;line-height:1.1;margin-top:4px}
+.piso-desc{color:var(--grey);font-size:14.5px;line-height:1.6;max-width:460px}
+.piso-desc b{color:#fff}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(217,222,229,.2)}
+.bar .zona-proibida{background:repeating-linear-gradient(45deg,rgba(232,120,120,.75) 0 8px,rgba(232,120,120,.5) 8px 16px);min-width:0;transition:width .3s}
+.bar .zona-negociavel{background:linear-gradient(90deg,var(--blue),#2B5FEE);min-width:0;transition:width .3s}
+.bar-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:12px;color:var(--muted);line-height:1.5}
+.bar-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.regra{margin-top:16px;background:rgba(11,20,35,.55);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:13px 16px;line-height:1.65;font-size:14.5px;color:var(--grey)}
+.regra b{color:#fff}
+.avisos{display:grid;gap:9px;margin-top:14px}
+.aviso{border:1px solid rgba(232,163,61,.55);background:rgba(232,163,61,.09);color:#F3CD93;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.55}
+.aviso.erro{border-color:rgba(232,120,120,.6);background:rgba(232,120,120,.09);color:#F0A3A3}
+/* linhas editáveis */
+.rows{display:grid;gap:14px;margin-top:20px}
+.row{background:rgba(255,255,255,.035);border:1px solid rgba(217,222,229,.15);border-radius:16px;padding:18px;min-width:0}
+.row-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.row-head .n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-light)}
+.remove{background:none;border:1px solid rgba(232,120,120,.4);color:#F0A3A3;border-radius:9px;padding:6px 11px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+.remove:hover{background:rgba(232,120,120,.12)}
+.row-concessao{display:grid;grid-template-columns:1.5fr .8fr .95fr 1.3fr;gap:14px}
+.row-objecao{display:grid;grid-template-columns:1.25fr .8fr .95fr 1.5fr;gap:14px}
+@media(max-width:960px){.row-concessao,.row-objecao{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.row-concessao,.row-objecao{grid-template-columns:1fr}}
+.alavanca{margin-top:9px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.5}
+.alavanca.boa{color:#4BD07F}.alavanca.media{color:var(--amber)}.alavanca.ruim{color:#F0A3A3}
+.add-btn{margin-top:16px}
+.totais{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.total{flex:1;min-width:170px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:14px;padding:15px 17px}
+.total small{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;line-height:1.45}
+.total b{display:block;font-family:'Montserrat',sans-serif;font-size:21px;font-weight:800;margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12.5px;font-weight:700;color:var(--grey);border:1px solid rgba(217,222,229,.25);border-radius:999px;padding:6px 12px}
+.chip b{color:var(--blue-light)}
+.sem-linhas{color:#6E7C93;font-style:italic;font-size:14px;margin-top:16px;line-height:1.6}
+/* guia */
+.guia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media(max-width:960px){.guia-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.guia-grid{grid-template-columns:1fr}}
+.guia-card{background:rgba(255,255,255,.035);border:1px solid rgba(217,222,229,.15);border-radius:18px;padding:22px;min-width:0}
+.guia-card .tipo{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;line-height:1.3}
+.guia-card .sinal{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:7px}
+.guia-card .exemplo{font-family:'Playfair Display',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--off);background:rgba(23,75,222,.14);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:11px 14px;margin-top:14px}
+.guia-card h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);margin:16px 0 8px}
+.guia-card ul{list-style:none;display:grid;gap:7px}
+.guia-card li{color:var(--grey);font-size:13.5px;line-height:1.6;padding-left:16px;position:relative}
+.guia-card li::before{content:"—";position:absolute;left:0;color:var(--blue-light);font-weight:800}
+.guia-card .frase{color:var(--grey);font-size:13.5px;line-height:1.65;font-style:italic}
+.guia-card.ouro{background:linear-gradient(155deg,rgba(23,75,222,.3),rgba(23,75,222,.08));border-color:rgba(127,166,255,.55)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+#print-doc{display:none}
+/* ===== impressão premium A4 ===== */
+@media print{
+  @page{size:A4 landscape;margin:11mm}
+  body{background:#fff;color:#0B1423;background-image:none}
+  .wrap{display:none!important}
+  #print-doc{display:block;font-family:'Manrope',sans-serif;color:#0B1423}
+  #print-doc .p-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px}
+  #print-doc .p-rule{width:56px;height:4px;background:#174BDE;margin:8px 0;border-radius:2px}
+  #print-doc .p-sub{color:#3A465C;font-size:12px}
+  #print-doc h1{font-size:29px;margin-top:14px}
+  #print-doc h1 em{color:#174BDE}
+  #print-doc .p-meta{color:#3A465C;font-size:13px;margin-top:7px;line-height:1.6}
+  #print-doc h2{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;margin:20px 0 9px}
+  #print-doc h2 em{color:#174BDE}
+  #print-doc table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.5}
+  #print-doc th{background:#0B1423;color:#F5F5F2;text-align:left;padding:8px 10px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  #print-doc td{border:1px solid #C9D2DE;padding:8px 10px;vertical-align:top;overflow-wrap:anywhere}
+  #print-doc tr:nth-child(even) td{background:#F5F5F2}
+  #print-doc tr{break-inside:avoid}
+  #print-doc .p-cards{display:flex;gap:10px;margin-top:6px}
+  #print-doc .p-card{flex:1;border:1px solid #C9D2DE;border-radius:12px;padding:12px 14px;background:#F5F5F2}
+  #print-doc .p-card.destaque{background:#EDF2FD;border-color:#174BDE}
+  #print-doc .p-card small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5A6B84;font-weight:800;line-height:1.45}
+  #print-doc .p-card b{display:block;font-family:'Montserrat',sans-serif;font-size:19px;font-weight:800;margin-top:4px}
+  #print-doc .p-regra{border-left:3px solid #174BDE;background:#EDF2FD;padding:10px 14px;font-size:12.5px;line-height:1.6;margin-top:10px}
+  #print-doc .p-vazio{color:#5A6B84;font-style:italic;font-size:12.5px}
+  #print-doc .p-guia{break-before:page}
+  #print-doc .p-guia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #print-doc .p-guia-card{border:1px solid #C9D2DE;border-radius:12px;padding:13px 15px;background:#F5F5F2;break-inside:avoid}
+  #print-doc .p-guia-card h3{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800}
+  #print-doc .p-guia-card p{font-size:11.5px;line-height:1.55;color:#3A465C;margin-top:6px}
+  #print-doc .p-guia-card .ex{font-style:italic;color:#0B1423}
+  #print-doc .p-foot{margin-top:22px;color:#5A6B84;font-size:11px;text-align:center;letter-spacing:.08em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Matriz de Negociação · preparo antes da mesa</div>
+  <h1>Negocie sem <em>entregar o lucro</em></h1>
+  <p class="lead">Quem senta à mesa sem piso definido concede no impulso — e paga a conta depois. Aqui você decide antes: até onde o preço pode ir sem ferir o lucro, o que conceder em troca do quê, e como quebrar cada objeção que aparecer no caminho.</p>
+  <div class="toolbar">
+    <button class="btn" id="new-btn" type="button">+ Nova matriz</button>
+    <button class="btn ghost hidden" id="continue-btn" type="button">Continuar a última</button>
+  </div>
+
+  <div class="como">
+    <div class="mini"><div class="num">01</div><h3>Defina o <em>piso</em></h3><p>Valor cheio, faixa em que o desconto entra e o limite que protege o lucro. O preço mínimo sai calculado — e abaixo dele, não se negocia.</p></div>
+    <div class="mini"><div class="num">02</div><h3>Planeje as <em>concessões</em></h3><p>O que custa pouco para você e vale muito para o cliente entra na mesa. Toda concessão pede uma contrapartida. Nada sai de graça.</p></div>
+    <div class="mini"><div class="num">03</div><h3>Mapeie as <em>objeções</em></h3><p>Tempo, preço, decisão coletiva, técnica e crítica: antecipe a frase, a etapa em que ela surge e a quebra pronta para responder.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Matrizes salvas</h2>
+    <div class="saved-list" id="saved-list"></div>
+    <p class="empty hidden" id="saved-empty">Nenhuma matriz salva ainda. Crie a primeira antes da próxima negociação — cinco minutos de preparo valem mais que uma hora de improviso.</p>
+  </div>
+</section>
+
+<section id="editor" class="hidden">
+  <div class="ctx">Matriz de Negociação</div>
+  <h1 id="editor-title">Matriz de <em>Negociação</em></h1>
+
+  <div class="summary" aria-label="Resumo da negociação">
+    <div class="stat"><small>Valor cheio</small><b id="sum-cheio">—</b></div>
+    <div class="stat piso"><small>Preço mínimo (piso)</small><b id="sum-piso">—</b></div>
+    <div class="stat"><small>Desconto máximo</small><b id="sum-desconto">—</b></div>
+    <div class="stat"><small>Objeções mapeadas</small><b id="sum-objecoes">0</b></div>
+  </div>
+  <div class="saved-note" id="saved-note">Salvamento automático ativado neste aparelho.</div>
+
+  <div class="card">
+    <div class="step">01 · Contexto</div>
+    <h2>Para quem é esta <em>negociação?</em></h2>
+    <div class="grid-contexto">
+      <div><label for="empresa">Empresa / projeto</label><input type="text" id="empresa" placeholder="Nome da empresa ou do projeto"></div>
+      <div><label for="produto">Produto / serviço</label><input type="text" id="produto" placeholder="O que está sendo negociado"></div>
+      <div><label for="data-matriz">Data</label><input type="date" id="data-matriz"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">02 · Política de preço</div>
+    <h2>Até onde o preço pode ir <em>sem ferir o lucro</em></h2>
+    <p class="intro">Lance os valores e o piso sai calculado na hora. A regra é simples: <b>acima do piso, negocia-se; abaixo do piso, muda-se o escopo — nunca o preço pela mesma entrega.</b></p>
+    <div class="grid-preco">
+      <div class="money"><label for="preco-cheio">Valor cheio</label><span class="prefix">R$</span><input type="text" id="preco-cheio" inputmode="decimal" placeholder="0,00">
+        <p class="help">O preço de tabela, sem desconto nenhum. É dele que a negociação parte.</p></div>
+      <div class="money"><label for="desconto-acima">Faixa de desconto — acima de</label><span class="prefix">R$</span><input type="text" id="desconto-acima" inputmode="decimal" placeholder="0,00">
+        <p class="help">O desconto só entra em compras acima deste valor. Abaixo dele, preço cheio — sem exceção combinada na mesa.</p></div>
+      <div class="money"><label for="limite-desconto">Limite de desconto que protege o lucro</label><span class="prefix">R$</span><input type="text" id="limite-desconto" inputmode="decimal" placeholder="0,00">
+        <p class="help">Quanto, em reais, você pode tirar do valor cheio sem comprometer a margem.</p></div>
+      <div class="money pct"><label for="limite-pct">…ou o mesmo limite em %</label><input type="text" id="limite-pct" inputmode="decimal" placeholder="0"><span class="suffix">%</span>
+        <p class="help">Preencha um dos dois: o outro se ajusta sozinho a partir do valor cheio.</p></div>
+    </div>
+
+    <div class="piso-panel">
+      <div class="piso-top">
+        <div><small>Preço mínimo · o piso da negociação</small><div class="piso-valor" id="piso-valor">—</div></div>
+        <p class="piso-desc" id="piso-desc">Informe o valor cheio e o limite de desconto para calcular o piso.</p>
+      </div>
+      <div class="bar" aria-hidden="true"><div class="zona-proibida" id="bar-proibida" style="width:0%"></div><div class="zona-negociavel" id="bar-negociavel" style="width:0%"></div></div>
+      <div class="bar-legend">
+        <span><span class="dot" style="background:#E87878"></span>Zona proibida — abaixo do piso, o lucro paga a conta</span>
+        <span><span class="dot" style="background:#174BDE"></span>Zona de negociação — entre o piso e o valor cheio</span>
+      </div>
+      <div class="regra" id="regra-mesa">A regra da mesa aparece aqui assim que os valores forem lançados.</div>
+      <div class="avisos" id="avisos-preco"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">03 · Concessões planejadas</div>
+    <h2>Conceda o que custa pouco <em>e vale muito</em></h2>
+    <p class="intro">Liste o que você pode entregar na mesa antes de precisar improvisar. Compare o <b>custo para você</b> com o <b>valor percebido pelo cliente</b>: concessão boa é a que vale várias vezes o que custa. E nenhuma sai de graça — cada uma pede uma <b>contrapartida</b>.</p>
+    <div class="rows" id="concessoes-rows"></div>
+    <p class="sem-linhas hidden" id="concessoes-vazio">Nenhuma concessão planejada. Quem não planeja a concessão, concede preço — que é a mais cara de todas.</p>
+    <button class="btn ghost small add-btn" id="add-concessao" type="button">+ Adicionar concessão</button>
+    <div class="totais">
+      <div class="total"><small>Custo total das concessões</small><b id="total-custo">—</b></div>
+      <div class="total"><small>Valor percebido total</small><b id="total-percebido">—</b></div>
+      <div class="total"><small>Alavancagem média</small><b id="total-alavancagem">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">04 · Mapa de objeções</div>
+    <h2>Antecipe a frase. <em>Prepare a quebra.</em></h2>
+    <p class="intro">Registre cada objeção provável, a etapa da venda em que ela costuma surgir, o tipo dela e a resposta preparada. Objeção mapeada perde o poder de travar a mesa.</p>
+    <div class="chips" id="objecoes-chips"></div>
+    <div class="rows" id="objecoes-rows"></div>
+    <p class="sem-linhas hidden" id="objecoes-vazio">Nenhuma objeção mapeada ainda. Adicione a primeira — comece pela que você mais ouve.</p>
+    <button class="btn ghost small add-btn" id="add-objecao" type="button">+ Adicionar objeção</button>
+  </div>
+
+  <div class="card">
+    <div class="step">05 · Guia rápido</div>
+    <h2>Os 5 tipos de objeção — <em>e como solucionar</em></h2>
+    <p class="intro">Toda objeção cai em um destes cinco tipos. Identificar o tipo certo é metade da quebra: cada um pede uma resposta diferente.</p>
+    <div class="guia-grid" id="guia-grid"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="pdf-btn" type="button">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats-btn" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="back-home" type="button">← Voltar às matrizes</button>
+    <button class="btn danger" id="delete-current" type="button">Excluir esta matriz</button>
+  </div>
+</section>
+
+<footer>
+  <div>Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<div id="print-doc" aria-hidden="true"></div>
+<script>
+"use strict";
+const ETAPAS=["Qualificação","Apresentação","Negociação","Fechamento"];
+const TIPOS=["Tempo","Preço","Decisão Coletiva","Técnica / Aplicabilidade","Crítica"];
+const GUIA=[
+ {tipo:"Tempo",sinal:"Adia a decisão sem dizer não. Se não há data, não há compromisso — há uma conversa que esfria.",
+  exemplo:"“Agora não é o momento. Me procura mês que vem.”",
+  solucao:["Separe tempo de prioridade: pergunte o que mudaria se fosse prioridade hoje.","Mostre o custo de esperar em número: o problema continua cobrando enquanto ele adia.","Feche um próximo passo pequeno, com data e hora. Nunca saia com um “a gente se fala”."],
+  frase:"“Perfeito. Para eu não te procurar na hora errada: o que precisa acontecer até lá para a decisão sair?”"},
+ {tipo:"Preço",sinal:"Compara número sem comparar entrega. Quase sempre é valor não percebido — não bolso vazio.",
+  exemplo:"“Tá caro. O concorrente faz pela metade.”",
+  solucao:["Não defenda o preço: reconstrua o valor — resultado, risco removido e custo de não resolver.","Separe escopo de desconto: preço menor significa entrega menor, nunca a mesma entrega mais barata.","Se conceder, troque: prazo, volume, pagamento à vista ou indicação. Desconto sem contrapartida vira novo preço."],
+  frase:"“Se o preço fosse igual, você fecharia com quem? Por quê?” — a resposta revela o valor que ele já enxerga."},
+ {tipo:"Decisão Coletiva",sinal:"Quem está na mesa não decide sozinho — ou usa o outro como escudo para não decidir.",
+  exemplo:"“Preciso falar com meu sócio antes de fechar.”",
+  solucao:["Mapeie quem decide, quem influencia e quem paga. São papéis diferentes.","Arme o seu aliado: um resumo de uma página, com os números, para ele defender a proposta sem você.","Marque a conversa com todos os decisores, com data, antes de sair da mesa."],
+  frase:"“Faz sentido. O que ele vai querer saber primeiro? Vamos preparar isso juntos — e eu participo da conversa.”"},
+ {tipo:"Técnica / Aplicabilidade",sinal:"Duvida se funciona no caso dele. É medo de errar de novo, não falta de interesse.",
+  exemplo:"“Isso funciona para uma empresa do meu tamanho? Já tentei algo parecido.”",
+  solucao:["Diagnostique antes de prometer: descubra onde a tentativa anterior travou.","Mostre prova de um caso parecido — porte, setor e ponto de partida semelhantes.","Comece com um escopo inicial e um critério de sucesso combinado por escrito."],
+  frase:"“O que teria que acontecer nos primeiros 30 dias para você dizer que valeu a pena?”"},
+ {tipo:"Crítica",sinal:"Ataca a empresa, o produto ou uma experiência anterior. Emoção na frente, fato atrás.",
+  exemplo:"“Vocês já me deixaram na mão uma vez. Não confio.”",
+  solucao:["Ouça até o fim, sem interromper e sem se defender. Quem se defende, confirma a crítica.","Valide e separe fato de emoção: o que aconteceu, o que custou e o que mudou desde então.","Corrija com compromisso concreto e verificável. Promessa vaga só confirma a desconfiança."],
+  frase:"“Você tem razão de cobrar. Me conta exatamente onde falhamos, que eu te mostro o que mudou — e como você confere.”"}
+];
+const KEY="mundo.matrizes-negociacao.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let matrizes=load(),atualId=null,saveTimer=null;
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return[];}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(matrizes));}catch(e){}}
+function atual(){return matrizes.find(m=>m.id===atualId)||null;}
+function fmtData(ts){return new Date(ts).toLocaleDateString("pt-BR")+" às "+new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
+function mostrar(id){["home","editor"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+
+/* ===== valores ===== */
+function parseValor(v){
+  if(v==null||v==="")return null;
+  if(typeof v==="number")return isFinite(v)?v:null;
+  let s=String(v).trim().replace(/R\$/gi,"").replace(/%/g,"").replace(/\s+/g,"");
+  if(!s)return null;
+  if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  const n=parseFloat(s);
+  return isFinite(n)?n:null;
+}
+function fmtBRL(n){
+  if(n==null||!isFinite(n))return "—";
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function fmtNum(n){ /* para preencher o campo, sem o símbolo */
+  if(n==null||!isFinite(n))return "";
+  return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtPct(n){
+  if(n==null||!isFinite(n))return "—";
+  return n.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:1})+"%";
+}
+function calcPreco(p){
+  p=p||{};
+  const cheio=p.cheio,acimaDe=p.acimaDe,limite=p.limite;
+  const piso=(cheio!=null&&limite!=null)?Math.max(0,cheio-limite):null;
+  const pct=(cheio!=null&&cheio>0&&limite!=null)?(limite/cheio*100):null;
+  const avisos=[];
+  if(cheio!=null&&cheio<=0)avisos.push({erro:true,texto:"O valor cheio precisa ser maior que zero para o piso fazer sentido."});
+  if(limite!=null&&limite<0)avisos.push({erro:true,texto:"O limite de desconto não pode ser negativo."});
+  if(cheio!=null&&limite!=null&&limite>cheio)avisos.push({erro:true,texto:"O limite de desconto passa do valor cheio: o piso zerou. Reveja os valores — desconto maior que o preço não é negociação, é prejuízo."});
+  if(pct!=null&&pct>40&&limite<=cheio)avisos.push({erro:false,texto:"Desconto máximo acima de 40% do valor cheio. Confira se a margem aguenta — ou se o valor cheio está inflado e o cliente percebe."});
+  if(acimaDe!=null&&acimaDe<=0)avisos.push({erro:false,texto:"Faixa de desconto “acima de zero” libera desconto em qualquer compra. Defina um valor de compra mínimo para proteger o ticket."});
+  return {cheio:cheio,acimaDe:acimaDe,limite:limite,piso:piso,pct:pct,avisos:avisos};
+}
+function concessaoPreenchida(c){return !!(c&&(String(c.nome||"").trim()||c.custo!=null||c.percebido!=null||String(c.contrapartida||"").trim()));}
+function objecaoPreenchida(o){return !!(o&&(String(o.descricao||"").trim()||String(o.quebra||"").trim()));}
+function totaisConcessoes(m){
+  const rows=(m.concessoes||[]).filter(concessaoPreenchida);
+  const custo=rows.reduce((s,c)=>s+(c.custo||0),0);
+  const percebido=rows.reduce((s,c)=>s+(c.percebido||0),0);
+  const temCusto=rows.some(c=>c.custo!=null),temPercebido=rows.some(c=>c.percebido!=null);
+  return {custo:temCusto?custo:null,percebido:temPercebido?percebido:null,
+          alavancagem:(temCusto&&temPercebido&&custo>0)?percebido/custo:null};
+}
+
+/* ===== modelo ===== */
+function novaMatriz(){
+  const hoje=new Date();
+  const iso=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  return {id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    empresa:"",produto:"",data:iso,
+    preco:{cheio:null,acimaDe:null,limite:null},
+    concessoes:[{nome:"",custo:null,percebido:null,contrapartida:""},
+                {nome:"",custo:null,percebido:null,contrapartida:""},
+                {nome:"",custo:null,percebido:null,contrapartida:""}],
+    objecoes:[{descricao:"",etapa:"Negociação",tipo:"Preço",quebra:""},
+              {descricao:"",etapa:"Fechamento",tipo:"Tempo",quebra:""},
+              {descricao:"",etapa:"Qualificação",tipo:"Decisão Coletiva",quebra:""}],
+    criadoEm:Date.now(),atualizadoEm:Date.now()};
+}
+function normalizar(m){
+  m.preco=m.preco||{cheio:null,acimaDe:null,limite:null};
+  if(!Array.isArray(m.concessoes))m.concessoes=[];
+  if(!Array.isArray(m.objecoes))m.objecoes=[];
+  return m;
+}
+function tituloMatriz(m){
+  const e=String(m.empresa||"").trim(),p=String(m.produto||"").trim();
+  if(e&&p)return e+" · "+p;
+  return e||p||"Matriz sem nome";
+}
+
+/* ===== tela inicial ===== */
+function renderSaved(){
+  const list=$("saved-list");list.innerHTML="";
+  const ordenadas=[...matrizes].sort((a,b)=>b.atualizadoEm-a.atualizadoEm);
+  $("saved-empty").classList.toggle("hidden",ordenadas.length>0);
+  $("continue-btn").classList.toggle("hidden",ordenadas.length===0);
+  ordenadas.forEach(m=>{
+    normalizar(m);
+    const c=calcPreco(m.preco);
+    const nObj=(m.objecoes||[]).filter(objecaoPreenchida).length;
+    const nConc=(m.concessoes||[]).filter(concessaoPreenchida).length;
+    const partes=[m.data?("data "+m.data.split("-").reverse().join("/")):"",
+      c.piso!=null?("piso "+fmtBRL(c.piso)):"",
+      nObj+(nObj===1?" objeção":" objeções"),
+      nConc+(nConc===1?" concessão":" concessões"),
+      "atualizada em "+fmtData(m.atualizadoEm)].filter(Boolean).join(" · ");
+    const div=document.createElement("div");div.className="saved";
+    div.innerHTML=`<div><b>${esc(tituloMatriz(m))}</b><div class="sub">${esc(partes)}</div></div>
+      <div class="ops"><button class="btn small" type="button" data-open="${m.id}">Abrir / editar</button>
+      <button class="btn small danger" type="button" data-del="${m.id}">Excluir</button></div>`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>abrir(b.dataset.open));
+  list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>excluir(b.dataset.del));
+}
+function excluir(id){
+  const m=matrizes.find(x=>x.id===id);if(!m)return;
+  if(!confirm("Excluir a matriz “"+tituloMatriz(m)+"”? Essa ação não tem volta."))return;
+  matrizes=matrizes.filter(x=>x.id!==id);
+  if(atualId===id)atualId=null;
+  persist();renderSaved();mostrar("home");
+}
+function abrir(id){
+  atualId=id;const m=atual();if(!m)return;
+  normalizar(m);buildEditor(m);mostrar("editor");
+}
+function touch(){
+  const m=atual();if(!m)return;
+  m.atualizadoEm=Date.now();
+  clearTimeout(saveTimer);
+  $("saved-note").textContent="Salvando…";
+  saveTimer=setTimeout(()=>{persist();
+    $("saved-note").textContent="Salvo automaticamente às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" neste aparelho.";},350);
+  refreshDerived();
+}
+
+/* ===== editor ===== */
+function buildEditor(m){
+  $("empresa").value=m.empresa||"";
+  $("produto").value=m.produto||"";
+  $("data-matriz").value=m.data||"";
+  $("preco-cheio").value=fmtNum(m.preco.cheio);
+  $("desconto-acima").value=fmtNum(m.preco.acimaDe);
+  $("limite-desconto").value=fmtNum(m.preco.limite);
+  const c=calcPreco(m.preco);
+  $("limite-pct").value=c.pct!=null?c.pct.toLocaleString("pt-BR",{maximumFractionDigits:1}):"";
+  atualizarTitulo();
+  renderConcessoes();
+  renderObjecoes();
+  renderGuia();
+  refreshDerived();
+}
+function atualizarTitulo(){
+  const m=atual();if(!m)return;
+  const e=String(m.empresa||"").trim();
+  $("editor-title").innerHTML=e?"Negociação · <em>"+esc(e)+"</em>":'Matriz de <em>Negociação</em>';
+}
+function refreshDerived(){
+  const m=atual();if(!m)return;
+  const c=calcPreco(m.preco);
+  $("sum-cheio").textContent=fmtBRL(c.cheio);
+  $("sum-piso").textContent=fmtBRL(c.piso);
+  $("sum-desconto").textContent=c.pct!=null?fmtPct(c.pct):"—";
+  $("sum-objecoes").textContent=String((m.objecoes||[]).filter(objecaoPreenchida).length);
+  $("piso-valor").textContent=fmtBRL(c.piso);
+  if(c.piso!=null){
+    $("piso-desc").innerHTML="Desconto máximo de <b>"+fmtBRL(c.limite)+"</b> ("+fmtPct(c.pct)+" do valor cheio). "+
+      (c.acimaDe!=null?"Só em compras <b>acima de "+fmtBRL(c.acimaDe)+"</b>.":"")+
+      " Abaixo de <b>"+fmtBRL(c.piso)+"</b>, a margem não se sustenta.";
+    $("regra-mesa").innerHTML="<b>Regra da mesa:</b> preço cheio de "+fmtBRL(c.cheio)+
+      (c.acimaDe!=null?", desconto somente em compras acima de "+fmtBRL(c.acimaDe):"")+
+      ", teto de "+fmtPct(c.pct)+" ("+fmtBRL(c.limite)+") e piso inegociável de <b>"+fmtBRL(c.piso)+"</b>. "+
+      "Pediu abaixo do piso? Reduza o escopo, parcele ou troque por contrapartida — nunca entregue o mesmo por menos.";
+  }else{
+    $("piso-desc").textContent="Informe o valor cheio e o limite de desconto para calcular o piso.";
+    $("regra-mesa").textContent="A regra da mesa aparece aqui assim que os valores forem lançados.";
+  }
+  const larguraNeg=(c.cheio>0&&c.limite!=null)?Math.min(100,Math.max(0,c.limite/c.cheio*100)):0;
+  const larguraProib=(c.cheio>0&&c.piso!=null)?Math.min(100,Math.max(0,c.piso/c.cheio*100)):0;
+  $("bar-proibida").style.width=larguraProib+"%";
+  $("bar-negociavel").style.width=larguraNeg+"%";
+  $("avisos-preco").innerHTML=c.avisos.map(a=>'<div class="aviso'+(a.erro?" erro":"")+'">'+esc(a.texto)+"</div>").join("");
+  const t=totaisConcessoes(m);
+  $("total-custo").textContent=fmtBRL(t.custo);
+  $("total-percebido").textContent=fmtBRL(t.percebido);
+  $("total-alavancagem").textContent=t.alavancagem!=null?t.alavancagem.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"×":"—";
+  renderChips();
+  updateWhats();
+}
+function renderChips(){
+  const m=atual();if(!m)return;
+  const rows=(m.objecoes||[]).filter(objecaoPreenchida);
+  $("objecoes-chips").innerHTML=ETAPAS.map(e=>{
+    const n=rows.filter(o=>o.etapa===e).length;
+    return '<span class="chip">'+esc(e)+": <b>"+n+"</b></span>";
+  }).join("")+'<span class="chip">Total mapeado: <b>'+rows.length+"</b></span>";
+}
+
+/* ===== concessões ===== */
+function alavancaTexto(c){
+  if(c.custo==null||c.percebido==null)return {cls:"",txt:"Preencha custo e valor percebido para ver a alavancagem."};
+  if(c.custo<=0)return {cls:"boa",txt:"Custo zero para você: concessão de graça para a mesa — use cedo."};
+  const r=c.percebido/c.custo;
+  const txt="Vale "+r.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"× o que custa";
+  if(r>=2)return {cls:"boa",txt:txt+" — concessão forte, guarde para destravar o fechamento."};
+  if(r>=1)return {cls:"media",txt:txt+" — ok, mas só com contrapartida firme."};
+  return {cls:"ruim",txt:txt+" — custa mais do que vale para ele. Repense ou tire da mesa."};
+}
+function renderConcessoes(){
+  const m=atual();if(!m)return;
+  const box=$("concessoes-rows");box.innerHTML="";
+  $("concessoes-vazio").classList.toggle("hidden",m.concessoes.length>0);
+  m.concessoes.forEach((c,idx)=>{
+    const div=document.createElement("div");div.className="row";
+    const al=alavancaTexto(c);
+    div.innerHTML=`
+      <div class="row-head"><span class="n">Concessão ${idx+1}</span>
+        <button type="button" class="remove" data-remove aria-label="Remover concessão ${idx+1}">Remover ×</button></div>
+      <div class="row-concessao">
+        <div><label>Concessão</label><input type="text" data-f="nome" value="${esc(c.nome)}" placeholder="Ex.: prazo estendido, bônus, frete, treinamento da equipe"></div>
+        <div class="money"><label>Custo para você</label><span class="prefix">R$</span><input type="text" data-f="custo" inputmode="decimal" value="${esc(fmtNum(c.custo))}" placeholder="0,00"></div>
+        <div class="money"><label>Valor percebido pelo cliente</label><span class="prefix">R$</span><input type="text" data-f="percebido" inputmode="decimal" value="${esc(fmtNum(c.percebido))}" placeholder="0,00"></div>
+        <div><label>Contrapartida — o que pedir em troca</label><input type="text" data-f="contrapartida" value="${esc(c.contrapartida)}" placeholder="Ex.: fechamento até sexta, pagamento à vista, indicação"></div>
+      </div>
+      <div class="alavanca ${al.cls}" data-alavanca>${esc(al.txt)}</div>`;
+    div.querySelector("[data-remove]").onclick=()=>{m.concessoes.splice(idx,1);renderConcessoes();touch();};
+    div.querySelectorAll("[data-f]").forEach(inp=>{
+      inp.addEventListener("input",()=>{
+        const f=inp.dataset.f;
+        c[f]=(f==="custo"||f==="percebido")?parseValor(inp.value):inp.value;
+        const a=alavancaTexto(c),el=div.querySelector("[data-alavanca]");
+        el.className="alavanca "+a.cls;el.textContent=a.txt;
+        touch();
+      });
+      if(inp.dataset.f==="custo"||inp.dataset.f==="percebido"){
+        inp.addEventListener("blur",()=>{inp.value=fmtNum(c[inp.dataset.f]);});
+      }
+    });
+    box.appendChild(div);
+  });
+}
+
+/* ===== objeções ===== */
+function opcoes(lista,selecionado){
+  return lista.map(o=>'<option value="'+esc(o)+'"'+(o===selecionado?" selected":"")+">"+esc(o)+"</option>").join("");
+}
+function renderObjecoes(){
+  const m=atual();if(!m)return;
+  const box=$("objecoes-rows");box.innerHTML="";
+  $("objecoes-vazio").classList.toggle("hidden",m.objecoes.length>0);
+  m.objecoes.forEach((o,idx)=>{
+    const div=document.createElement("div");div.className="row";
+    div.innerHTML=`
+      <div class="row-head"><span class="n">Objeção ${idx+1}</span>
+        <button type="button" class="remove" data-remove aria-label="Remover objeção ${idx+1}">Remover ×</button></div>
+      <div class="row-objecao">
+        <div><label>Descrição — a frase do cliente</label><textarea data-f="descricao" placeholder="Ex.: “Tá caro, o concorrente faz mais barato.”">${esc(o.descricao)}</textarea></div>
+        <div><label>Etapa da venda</label><select data-f="etapa">${opcoes(ETAPAS,o.etapa)}</select></div>
+        <div><label>Tipo</label><select data-f="tipo">${opcoes(TIPOS,o.tipo)}</select></div>
+        <div><label>Quebra da objeção — sua resposta preparada</label><textarea data-f="quebra" placeholder="Como você responde, pergunta e conduz de volta ao fechamento…">${esc(o.quebra)}</textarea></div>
+      </div>`;
+    div.querySelector("[data-remove]").onclick=()=>{m.objecoes.splice(idx,1);renderObjecoes();touch();};
+    div.querySelectorAll("[data-f]").forEach(inp=>{
+      inp.addEventListener("input",()=>{o[inp.dataset.f]=inp.value;touch();});
+      inp.addEventListener("change",()=>{o[inp.dataset.f]=inp.value;touch();});
+    });
+    box.appendChild(div);
+  });
+}
+
+/* ===== guia ===== */
+function renderGuia(){
+  $("guia-grid").innerHTML=GUIA.map(g=>`
+    <div class="guia-card">
+      <div class="tipo">${esc(g.tipo)}</div>
+      <p class="sinal">${esc(g.sinal)}</p>
+      <div class="exemplo">${esc(g.exemplo)}</div>
+      <h4>Como solucionar</h4>
+      <ul>${g.solucao.map(s=>"<li>"+esc(s)+"</li>").join("")}</ul>
+      <h4>Frase de quebra</h4>
+      <p class="frase">${esc(g.frase)}</p>
+    </div>`).join("")+`
+    <div class="guia-card ouro">
+      <div class="tipo">A regra de <em>ouro</em></div>
+      <p class="sinal">Escute. Isole. Responda. Confirme. Objeção isolada é objeção vencível; objeção escondida volta no fechamento — e cobra mais caro.</p>
+      <div class="exemplo">“Além disso, tem mais alguma coisa que te impede de fechar?”</div>
+      <h4>Como solucionar</h4>
+      <ul><li>Escute até o fim, sem interromper: quem interrompe, discute; quem escuta, conduz.</li>
+      <li>Isole: confirme que aquela é a única trava antes de responder.</li>
+      <li>Responda à objeção real — não à que você gostaria de ter ouvido.</li>
+      <li>Confirme e avance: “resolvido isso, fechamos?”</li></ul>
+      <h4>Frase de quebra</h4>
+      <p class="frase">“Entendi. Se a gente resolver isso agora, o que mais falta para você fechar?”</p>
+    </div>`;
+}
+
+/* ===== WhatsApp ===== */
+function resumoWhats(m){
+  const c=calcPreco(m.preco),t=totaisConcessoes(m);
+  const linhas=["*Matriz de Negociação — Mundo Empreendedor*"];
+  if(String(m.empresa||"").trim())linhas.push("Empresa / projeto: "+String(m.empresa).trim());
+  if(String(m.produto||"").trim())linhas.push("Produto / serviço: "+String(m.produto).trim());
+  if(m.data)linhas.push("Data: "+m.data.split("-").reverse().join("/"));
+  if(c.cheio!=null)linhas.push("Valor cheio: "+fmtBRL(c.cheio));
+  if(c.acimaDe!=null)linhas.push("Desconto só em compras acima de: "+fmtBRL(c.acimaDe));
+  if(c.piso!=null)linhas.push("*Preço mínimo (piso): "+fmtBRL(c.piso)+"* — desconto máximo de "+fmtBRL(c.limite)+" ("+fmtPct(c.pct)+")");
+  const conc=(m.concessoes||[]).filter(concessaoPreenchida);
+  if(conc.length){
+    linhas.push("","*Concessões planejadas*");
+    conc.slice(0,6).forEach(x=>{
+      let s="• "+(String(x.nome||"").trim()||"Concessão sem nome");
+      if(x.percebido!=null)s+=" — vale "+fmtBRL(x.percebido);
+      if(x.custo!=null)s+=" (custa "+fmtBRL(x.custo)+")";
+      if(String(x.contrapartida||"").trim())s+=" · em troca: "+String(x.contrapartida).trim();
+      linhas.push(s);
+    });
+    if(t.alavancagem!=null)linhas.push("Alavancagem média: "+t.alavancagem.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"×");
+  }
+  const obj=(m.objecoes||[]).filter(objecaoPreenchida);
+  if(obj.length){
+    linhas.push("","*Objeções mapeadas ("+obj.length+")*");
+    obj.slice(0,8).forEach(o=>{
+      let s="• ["+o.etapa+" · "+o.tipo+"] "+String(o.descricao||"").trim();
+      if(String(o.quebra||"").trim())s+=" → "+String(o.quebra).trim().slice(0,160);
+      linhas.push(s);
+    });
+    if(obj.length>8)linhas.push("…e mais "+(obj.length-8)+" no PDF.");
+  }
+  linhas.push("","Matriz completa no PDF.");
+  return linhas.join("\n");
+}
+function updateWhats(){
+  const m=atual();if(!m)return;
+  $("whats-btn").href="https://wa.me/?text="+encodeURIComponent(resumoWhats(m));
+}
+
+/* ===== impressão ===== */
+function buildPrint(){
+  const m=atual();if(!m)return;
+  const c=calcPreco(m.preco),t=totaisConcessoes(m);
+  const conc=(m.concessoes||[]).filter(concessaoPreenchida);
+  const obj=(m.objecoes||[]).filter(objecaoPreenchida);
+  const meta=[String(m.empresa||"").trim()?("Empresa / projeto: <b>"+esc(m.empresa)+"</b>"):"",
+              String(m.produto||"").trim()?("Produto / serviço: <b>"+esc(m.produto)+"</b>"):"",
+              m.data?("Data: "+esc(m.data.split("-").reverse().join("/"))):""].filter(Boolean).join(" · ");
+  const concHTML=conc.length?`<table><thead><tr><th>Concessão</th><th>Custo para você</th><th>Valor percebido</th><th>Alavancagem</th><th>Contrapartida</th></tr></thead><tbody>${
+    conc.map(x=>{
+      const al=(x.custo!=null&&x.custo>0&&x.percebido!=null)
+        ?(x.percebido/x.custo).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"×":"—";
+      return "<tr><td>"+esc(x.nome||"—")+"</td><td>"+fmtBRL(x.custo)+"</td><td>"+fmtBRL(x.percebido)+"</td><td>"+al+"</td><td>"+esc(x.contrapartida||"—")+"</td></tr>";
+    }).join("")}
+    <tr><td><b>Total</b></td><td><b>${fmtBRL(t.custo)}</b></td><td><b>${fmtBRL(t.percebido)}</b></td><td><b>${t.alavancagem!=null?t.alavancagem.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"×":"—"}</b></td><td></td></tr>
+    </tbody></table>`:'<p class="p-vazio">Nenhuma concessão planejada nesta matriz.</p>';
+  const objHTML=obj.length?`<table><thead><tr><th style="width:27%">Descrição</th><th style="width:13%">Etapa da venda</th><th style="width:16%">Tipo</th><th>Quebra da objeção</th></tr></thead><tbody>${
+    obj.map(o=>"<tr><td>"+esc(o.descricao||"—")+"</td><td>"+esc(o.etapa)+"</td><td>"+esc(o.tipo)+"</td><td>"+esc(o.quebra||"—")+"</td></tr>").join("")}
+    </tbody></table>`:'<p class="p-vazio">Nenhuma objeção mapeada nesta matriz.</p>';
+  const regra=c.piso!=null
+    ?"Preço cheio de "+fmtBRL(c.cheio)+(c.acimaDe!=null?", desconto somente em compras acima de "+fmtBRL(c.acimaDe):"")+
+     ", teto de "+fmtPct(c.pct)+" ("+fmtBRL(c.limite)+") e piso inegociável de "+fmtBRL(c.piso)+
+     ". Abaixo do piso, reduz-se o escopo — nunca o preço pela mesma entrega."
+    :"Política de preço ainda não definida nesta matriz.";
+  $("print-doc").innerHTML=`
+    <div class="p-brand">Mundo Empreendedor</div>
+    <div class="p-rule"></div>
+    <div class="p-sub">Negócios conectados. Crescimento com direção. · Matriz de Negociação</div>
+    <h1>Matriz de <em>Negociação</em></h1>
+    ${meta?'<div class="p-meta">'+meta+"</div>":""}
+    <h2>Política de <em>preço</em></h2>
+    <div class="p-cards">
+      <div class="p-card"><small>Valor cheio</small><b>${fmtBRL(c.cheio)}</b></div>
+      <div class="p-card"><small>Desconto só acima de</small><b>${fmtBRL(c.acimaDe)}</b></div>
+      <div class="p-card"><small>Limite de desconto</small><b>${c.limite!=null?fmtBRL(c.limite)+" ("+fmtPct(c.pct)+")":"—"}</b></div>
+      <div class="p-card destaque"><small>Preço mínimo · piso</small><b>${fmtBRL(c.piso)}</b></div>
+    </div>
+    <div class="p-regra"><b>Regra da mesa:</b> ${esc(regra)}</div>
+    <h2>Concessões <em>planejadas</em></h2>
+    ${concHTML}
+    <h2>Mapa de <em>objeções</em></h2>
+    ${objHTML}
+    <div class="p-guia">
+      <h2>Guia rápido · os 5 tipos de <em>objeção</em></h2>
+      <div class="p-guia-grid">${GUIA.map(g=>`
+        <div class="p-guia-card"><h3>${esc(g.tipo)}</h3>
+          <p>${esc(g.sinal)}</p><p class="ex">${esc(g.exemplo)}</p>
+          <p><b>Como solucionar:</b> ${esc(g.solucao.join(" "))}</p>
+          <p><b>Frase de quebra:</b> ${esc(g.frase)}</p></div>`).join("")}
+        <div class="p-guia-card"><h3>A regra de ouro</h3>
+          <p>Escute. Isole. Responda. Confirme. Objeção isolada é objeção vencível; objeção escondida volta no fechamento.</p>
+          <p class="ex">“Além disso, tem mais alguma coisa que te impede de fechar?”</p></div>
+      </div>
+    </div>
+    <div class="p-foot">MUNDO EMPREENDEDOR · SERVIR · ENTREGAR · PERTENCER</div>`;
+}
+
+/* ===== ligações ===== */
+function bindStatic(){
+  const ligaTexto=(id,campo)=>{$(id).addEventListener("input",e=>{const m=atual();if(!m)return;m[campo]=e.target.value;atualizarTitulo();touch();});};
+  ligaTexto("empresa","empresa");
+  ligaTexto("produto","produto");
+  $("data-matriz").addEventListener("input",e=>{const m=atual();if(!m)return;m.data=e.target.value;touch();});
+  const ligaDinheiro=(id,campo)=>{
+    $(id).addEventListener("input",e=>{
+      const m=atual();if(!m)return;
+      m.preco[campo]=parseValor(e.target.value);
+      if(campo==="cheio"||campo==="limite"){
+        const c=calcPreco(m.preco);
+        if(document.activeElement!==$("limite-pct"))
+          $("limite-pct").value=c.pct!=null?c.pct.toLocaleString("pt-BR",{maximumFractionDigits:1}):"";
+      }
+      touch();
+    });
+    $(id).addEventListener("blur",e=>{const m=atual();if(m)e.target.value=fmtNum(m.preco[campo]);});
+  };
+  ligaDinheiro("preco-cheio","cheio");
+  ligaDinheiro("desconto-acima","acimaDe");
+  ligaDinheiro("limite-desconto","limite");
+  $("limite-pct").addEventListener("input",e=>{
+    const m=atual();if(!m)return;
+    const pct=parseValor(e.target.value);
+    m.preco.limite=(pct!=null&&m.preco.cheio!=null)?Math.round(m.preco.cheio*pct)/100:null;
+    if(document.activeElement!==$("limite-desconto"))
+      $("limite-desconto").value=fmtNum(m.preco.limite);
+    touch();
+  });
+  $("limite-pct").addEventListener("blur",e=>{
+    const m=atual();if(!m)return;
+    const c=calcPreco(m.preco);
+    e.target.value=c.pct!=null?c.pct.toLocaleString("pt-BR",{maximumFractionDigits:1}):"";
+  });
+  $("add-concessao").onclick=()=>{const m=atual();if(!m)return;
+    m.concessoes.push({nome:"",custo:null,percebido:null,contrapartida:""});
+    renderConcessoes();touch();
+    const rows=$("concessoes-rows").children;const last=rows[rows.length-1];
+    if(last){const inp=last.querySelector("[data-f=nome]");if(inp)inp.focus();}};
+  $("add-objecao").onclick=()=>{const m=atual();if(!m)return;
+    m.objecoes.push({descricao:"",etapa:"Negociação",tipo:"Preço",quebra:""});
+    renderObjecoes();touch();
+    const rows=$("objecoes-rows").children;const last=rows[rows.length-1];
+    if(last){const inp=last.querySelector("[data-f=descricao]");if(inp)inp.focus();}};
+  $("new-btn").onclick=()=>{const m=novaMatriz();matrizes.push(m);persist();abrir(m.id);};
+  $("continue-btn").onclick=()=>{
+    const ordenadas=[...matrizes].sort((a,b)=>b.atualizadoEm-a.atualizadoEm);
+    if(ordenadas.length)abrir(ordenadas[0].id);};
+  $("back-home").onclick=()=>{persist();renderSaved();mostrar("home");};
+  $("delete-current").onclick=()=>{if(atualId)excluir(atualId);};
+  $("pdf-btn").onclick=()=>{buildPrint();window.print();};
+  window.addEventListener("beforeprint",buildPrint);
+}
+bindStatic();
+renderSaved();
+
+/* exposto para testes automatizados */
+window.MundoMatriz={parseValor:parseValor,calcPreco:calcPreco,resumoWhats:resumoWhats,
+  totaisConcessoes:totaisConcessoes,novaMatriz:novaMatriz,
+  getMatrizes:function(){return matrizes;},getAtualId:function(){return atualId;}};
+</script>
+</body>
+</html>
